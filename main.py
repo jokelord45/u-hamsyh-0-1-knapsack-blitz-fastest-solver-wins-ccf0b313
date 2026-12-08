@@ -39,9 +39,11 @@ def meet_in_the_middle(items, capacity):
 
 def dp_capacity(items, capacity):
     dp = [0] * (capacity + 1)
+    reached = 0
     for weight, value in items:
         row = dp
-        for cap in range(capacity, weight - 1, -1):
+        reached = min(capacity, reached + weight)
+        for cap in range(reached, weight - 1, -1):
             candidate = row[cap - weight] + value
             if candidate > row[cap]:
                 row[cap] = candidate
